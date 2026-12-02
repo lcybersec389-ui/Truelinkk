@@ -1,0 +1,41 @@
+{
+  "summary": "First full E2E run for TrueLink. Backend: 36 pytest cases (auth, protected routes, URL scan rules/labels, SSRF x8, invalid input, 24h cache, bulk mixed + >20, email raw/.eml/non-eml/empty, history filters/search/export, dashboard, cross-user isolation, scan rate limit 429 on 21st request): 34 passed, 2 failed (both minor logic). Frontend: login/demo fill, wrong password toast, register, session persists on reload, logout, unauth redirect to /login, URL scan (Malicious 80, defanged, cached indicator, VT not configured), SSRF toast, bulk table with error rows (non-clickable) + row click opens /scan/:id, >20 toast, email sample analyze (SPF/DKIM/DMARC cards, mismatches, phrases, links), .eml upload, .txt rejected, dashboard stats/3 charts/recent clickable, history type/label filters, search, export download, row -> detail, mobile 390px single column with no horizontal overflow. All passed. Fixed one CSS bug (icon overlapping text in inputs).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/scan/url", "issue": "Non-http schemes without '//' (e.g. 'javascript:alert(1)', 'mailto:x@y.com') are NOT rejected: normalize_url only detects schemes with '://', so it prefixes http:// and scans host 'javascript' -> 200 Safe. Should reject with 422 (e.g. detect r'^[a-zA-Z][a-zA-Z0-9+.-]*:' with non-numeric port, or check urlparse(raw).scheme before prefixing)."},
+      {"endpoint": "POST /api/scan/email", "issue": "Display-name spoofing not flagged for lookalike domains: sample 'PayPal Support' <service@paypal-alerts.top> produces no 'Display name vs address' mismatch because the check is `t not in fd` (substring 'paypal' is in 'paypal-alerts.top'). Should compare the sender's registered domain against BRANDS[brand] official domains."},
+      {"endpoint": "/api/auth/* rate limit", "issue": "Auth limiter keys on request.client.host which is the ingress pod IP (backend logs show 10.x.x.x), so 10/min is shared across ALL users behind the same ingress node, not per client IP. Use the first X-Forwarded-For entry (fallback to client.host)."},
+      {"endpoint": "scanner.redirect_chain", "issue": "SSRF check is done by resolving DNS before httpx connects, which resolves again (DNS-rebinding TOCTOU). Low risk for MVP; consider pinning resolved IP or a custom transport."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "index.css .field", "issue": "FIXED by testing agent: .field was defined outside @layer after @tailwind utilities, so its px-4 overrode pl-11/pl-10 utilities and the Search icon overlapped placeholder/typed text in url-input and history-search-input. Wrapped .field in @layer components; verified padding-left 44px/40px.", "selector": "[data-testid='url-input'], [data-testid='history-search-input']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Layout", "issues": ["nav-* data-testids are duplicated (desktop aside + mobile nav both rendered in DOM), causing strict-mode selector conflicts; consider distinct ids e.g. mobile-nav-*"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_truelink_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Reject non-http schemes like 'javascript:' / 'mailto:' / 'data:' in normalize_url with 422",
+    "Fix display-name spoof detection for lookalike sender domains (compare against official brand domains, not substring)",
+    "Use X-Forwarded-For for the per-IP auth rate limit key"
+  ],
+  "critical_code_review_comments": [
+    "server.py: `import re` inside list_scans – move to top-level",
+    "email_analyzer.py: `from scanner import BRANDS` inside function – move to top-level",
+    "Rate limiter is in-memory per process; fine for single worker MVP but resets on restart and won't work with multiple workers",
+    "Seeded paypa1 demo scan uses 'Brand impersonation' rule while a live scan yields 'Typosquatting' – cosmetic inconsistency"
+  ],
+  "updated_files": ["/app/frontend/src/index.css", "/app/backend/tests/test_truelink_api.py"],
+  "success_rate": {"backend": "94% (34/36)", "frontend": "100%"},
+  "test_credentials": "demo@truelink.app / Demo@12345 (from /app/memory/test_credentials.md) - worked",
+  "seed_data_creation": "Created test users test_*@example.com and test_ui_*@example.com; demo account now has extra scans from testing (23 total).",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: REACT_APP_BACKEND_URL=... pytest /app/backend/tests/test_truelink_api.py. Rate-limit test registers a fresh user and posts blocked URLs (fast 400s still count). Be mindful of the shared 10/min auth limit (keyed by ingress IP). The two failing tests (javascript: scheme, display-name mismatch on sample) are expected to pass after the main agent fixes them.",
+  "rca of the issue": "Input icon overlap: CSS cascade — custom .field class declared after @tailwind utilities (not in a layer) wins over pl-* utilities of equal specificity."
+}

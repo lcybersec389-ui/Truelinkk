@@ -1,0 +1,133 @@
+{
+  "theme": "dark",
+  "typography": {
+    "headings": {
+      "font_family": "Outfit, sans-serif",
+      "instruction": "Use Outfit for headings (H1, H2, H3, H4) with font-medium to font-bold weight for a tech-oriented, clean modern aesthetic. Ensure strict hierarchy.",
+      "sizes": {
+        "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
+        "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight",
+        "h3": "text-xl sm:text-2xl tracking-tight",
+        "h4": "text-lg sm:text-xl tracking-tight"
+      }
+    },
+    "body": {
+      "font_family": "Inter, sans-serif",
+      "instruction": "Use Inter for all body text, buttons, and data tables to ensure high readability in a data-dense dashboard.",
+      "sizes": {
+        "base": "text-base",
+        "small": "text-sm",
+        "xs": "text-xs uppercase tracking-[0.2em] font-medium"
+      }
+    }
+  },
+  "colors": {
+    "backgrounds": {
+      "page": "bg-[#121212]",
+      "card": "bg-[#1E1E24]",
+      "card_hover": "hover:bg-[#27272A]",
+      "glass": "bg-[#1E1E24]/70 backdrop-blur-xl"
+    },
+    "text": {
+      "primary": "text-[#F4F4F5]",
+      "secondary": "text-[#A1A1AA]",
+      "accent": "text-[#F4F4F5]"
+    },
+    "accents": {
+      "safe": {
+        "bg": "bg-emerald-500/10",
+        "text": "text-emerald-400",
+        "border": "border-emerald-500/20",
+        "fill": "fill-emerald-400",
+        "hex": "#34d399"
+      },
+      "suspicious": {
+        "bg": "bg-amber-500/10",
+        "text": "text-amber-400",
+        "border": "border-amber-500/20",
+        "fill": "fill-amber-400",
+        "hex": "#fbbf24"
+      },
+      "malicious": {
+        "bg": "bg-rose-500/10",
+        "text": "text-rose-400",
+        "border": "border-rose-500/20",
+        "fill": "fill-rose-400",
+        "hex": "#fb7185"
+      }
+    },
+    "borders": {
+      "default": "border-white/10",
+      "focus": "focus:border-white/20"
+    }
+  },
+  "grids": {
+    "bento_grid": {
+      "container": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 p-4 md:p-6 lg:p-8",
+      "cards": {
+        "score_card": "col-span-1 md:col-span-8 lg:col-span-4 row-span-2",
+        "redirect_timeline": "col-span-1 md:col-span-8 lg:col-span-8 row-span-1",
+        "rules_breakdown": "col-span-1 md:col-span-4 lg:col-span-4 row-span-1",
+        "domain_info": "col-span-1 md:col-span-4 lg:col-span-4 row-span-1",
+        "threat_intel": "col-span-1 md:col-span-8 lg:col-span-4 row-span-2"
+      }
+    }
+  },
+  "layouts": {
+    "cards": "rounded-2xl border border-white/10 p-6 flex flex-col relative overflow-hidden bg-[#1E1E24]",
+    "sidebar": "w-full lg:w-64 border-r border-white/10 bg-[#121212] flex flex-col h-screen",
+    "main_content": "flex-1 overflow-auto bg-[#121212] min-h-screen"
+  },
+  "visual_enhancers": {
+    "surfaces": "Use flat dark cards with 1px border-white/10. No aggressive drop shadows, instead use subtle inset shadows or subtle background highlights on hover.",
+    "hover_states": "hover:-translate-y-1 transition-transform duration-200, hover:border-white/20, hover:bg-[#27272A]",
+    "glassmorphism": "Use sparingly for sticky headers or dropdowns: bg-[#121212]/80 backdrop-blur-xl border-b border-white/10"
+  },
+  "motion": {
+    "cards": "Staggered fade-up animation on page load. Use framer-motion with delay based on index.",
+    "interactions": "Micro-interactions on buttons and table rows (scale 0.98 on active, opacity changes)."
+  },
+  "components": {
+    "instructions": "Rely heavily on Shadcn UI customized for the dark charcoal theme.",
+    "list": [
+      "Button: Pill-shaped (rounded-full) or slightly rounded (rounded-lg) with clear interactive states.",
+      "Card: Custom bento cards extending standard div/Card (rounded-2xl).",
+      "Table: For History page and Bulk Scan. Clear row borders (border-b border-white/5), hover states.",
+      "Charts: Use Recharts for Dashboard (Risk Distribution PieChart, Scans-over-time AreaChart, Top Rules BarChart). Use minimalist axes and tooltips matching the dark theme."
+    ]
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 contrast for text. Use APCA guidelines.",
+    "focus": "focus:outline-none focus:ring-2 focus:ring-white/20 focus:ring-offset-2 focus:ring-offset-[#121212]",
+    "testing": "All interactive elements MUST have data-testid attributes."
+  },
+  "media": {
+    "images": {
+      "login_background": {
+        "url": "https://images.unsplash.com/photo-1644088379091-d574269d422f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRhcmslMjB0ZWNobm9sb2d5JTIwbm9kZXN8ZW58MHx8fHwxNzkzNjE1MjEyfDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blue technology nodes background for authentication pages"
+      }
+    },
+    "icons": "Use lucide-react (already installed) for all icons. Stroke width 1.5 for a clean, technical look."
+  },
+  "instructions_to_main_agent": [
+    "Install Recharts (`yarn add recharts`) for Dashboard data visualization.",
+    "Install framer-motion (`yarn add framer-motion`) for staggered bento grid animations.",
+    "Install sonner (`yarn add sonner`) for toast notifications.",
+    "Implement a dark theme strictly following the colors provided.",
+    "Import 'Outfit' and 'Inter' from Google Fonts in index.css.",
+    "Create the Bento grid exactly as specified for URL result screens: Mixed size cards (wide, tall, square).",
+    "For accent colors, map the Risk Score directly to Safe (Green), Suspicious (Amber), Malicious (Red) across all components (Badges, Progress Bars, Score Cards).",
+    "Use react-router-dom for navigation.",
+    "Create pages: URL Scanner, Bulk Scan, Email Analyzer, Dashboard, History, and Login/Register."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Create depth through layered design elements with z-index hierarchy and subtle borders, rather than heavy shadows.",
+    "Every interaction needs micro-animations - hover states, transitions, entrance animations.",
+    "You MUST NOT apply universal transition (`transition: all`). Use targeted transitions (`transition-colors`, `transition-transform`).",
+    "You MUST NOT center align the app container. No `.App { text-align: center; }`.",
+    "NEVER use AI assistant Emoji characters (🤖🧠) for icons. Use lucide-react.",
+    "All interactive elements MUST include a `data-testid` attribute for testing.",
+    "DO NOT use fully transparent backgrounds for components with content underneath. Use glassmorphism or solid fills."
+  ]
+}
